@@ -1,14 +1,76 @@
 @import "tailwindcss" source(none);
 @source "../index.html";
+@source "../js";
 
-/* Fade-in animation */
-.fade-in {
-  opacity: 0;
-  animation: fadeIn 0.9s ease forwards;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
 }
 
-@keyframes fadeIn {
-  to {
-    opacity: 1;
+@layer base {
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --fg: #18181b;
+    --muted: #52525b;
+    --subtle: #6b6b74;
+    --line: #e4e4e7;
+    --accent: #0f766e;
+    --accent-soft: #e6f2f0;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: #121214;
+    --surface: #18181b;
+    --fg: #f4f4f5;
+    --muted: #a1a1aa;
+    --subtle: #8e8e98;
+    --line: #2a2a2f;
+    --accent: #6dbdb2;
+    --accent-soft: #182b29;
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--fg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fade-in 0.5s ease-out both;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
 }
