@@ -34,6 +34,7 @@
   </script>
   <link rel="stylesheet" href="./assets/site.css" />
   <script src="./js/main.js" defer></script>
+  <script src="./js/activity.js" defer></script>
 </head>
 
 <body id="top" class="bg-bg font-sans text-fg antialiased fade-in">
@@ -52,6 +53,7 @@
           <ul class="flex items-center gap-6 text-sm">
             <li><a href="#about" class="text-muted transition-colors hover:text-fg">About</a></li>
             <li><a href="#work" class="text-muted transition-colors hover:text-fg">Work</a></li>
+            <li><a href="#activity" class="text-muted transition-colors hover:text-fg">Activity</a></li>
             <li><a href="#tech" class="text-muted transition-colors hover:text-fg">Tech</a></li>
             <li><a href="#contact" class="text-muted transition-colors hover:text-fg">Contact</a></li>
           </ul>
@@ -93,6 +95,7 @@
       <ul class="mx-auto max-w-4xl px-3 py-2">
         <li><a href="#about" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">About</a></li>
         <li><a href="#work" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Work</a></li>
+        <li><a href="#activity" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Activity</a></li>
         <li><a href="#tech" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Tech</a></li>
         <li><a href="#contact" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Contact</a></li>
       </ul>
@@ -311,6 +314,69 @@
         </article>
 
       </div>
+    </section>
+
+    <!-- Activity (rendered by js/activity.js from data/activity.json) -->
+    <section id="activity" data-activity class="scroll-mt-20 py-16 sm:py-20">
+      <h2 class="mb-8 text-xs font-semibold tracking-[0.16em] text-subtle uppercase">Activity</h2>
+      <p class="max-w-prose leading-relaxed text-muted">A daily snapshot of my GitHub contributions across personal
+        projects and professional work.</p>
+
+      <div data-activity-content>
+        <dl class="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+          <div class="flex flex-col-reverse gap-1 bg-surface p-4 sm:p-5">
+            <dt class="text-xs text-subtle">Contributions, last 12 months</dt>
+            <dd data-stat="total" class="text-2xl font-semibold tracking-tight tabular-nums">—</dd>
+          </div>
+          <div class="flex flex-col-reverse gap-1 bg-surface p-4 sm:p-5">
+            <dt class="text-xs text-subtle">Active days</dt>
+            <dd data-stat="activeDays" class="text-2xl font-semibold tracking-tight tabular-nums">—</dd>
+          </div>
+          <div class="flex flex-col-reverse gap-1 bg-surface p-4 sm:p-5">
+            <dt class="text-xs text-subtle">Longest streak</dt>
+            <dd data-stat="longestStreak" class="text-2xl font-semibold tracking-tight tabular-nums">—</dd>
+          </div>
+          <div class="flex flex-col-reverse gap-1 bg-surface p-4 sm:p-5">
+            <dt class="text-xs text-subtle">Busiest month<span data-stat="busiestMonthCount"></span></dt>
+            <dd data-stat="busiestMonth" class="text-2xl font-semibold tracking-tight tabular-nums">—</dd>
+          </div>
+        </dl>
+
+        <div class="mt-6 rounded-2xl border border-line bg-surface p-4 sm:p-5">
+          <div data-heatmap class="min-h-[112px] w-full"></div>
+          <div class="mt-3 flex items-center justify-end gap-1.5 text-[0.6875rem] text-subtle" aria-hidden="true">
+            <span class="mr-1">Less</span>
+            <span class="size-2.5 rounded-[2px] bg-fg/[0.07]"></span>
+            <span class="size-2.5 rounded-[2px] bg-accent/30"></span>
+            <span class="size-2.5 rounded-[2px] bg-accent/55"></span>
+            <span class="size-2.5 rounded-[2px] bg-accent/80"></span>
+            <span class="size-2.5 rounded-[2px] bg-accent"></span>
+            <span class="ml-1">More</span>
+          </div>
+        </div>
+
+        <div data-recent class="mt-10">
+          <h3 class="text-sm font-medium">Recently active</h3>
+          <ul data-recent-repos class="mt-3 divide-y divide-line border-y border-line"></ul>
+        </div>
+
+        <p class="mt-6 text-xs leading-relaxed text-subtle">
+          Includes private work, shown as counts only. Updated <time data-activity-updated>daily</time> ·
+          <a href="https://github.com/joshayala" target="_blank" rel="noopener"
+            class="text-accent underline-offset-4 hover:underline">View on GitHub ↗</a>
+        </p>
+      </div>
+
+      <p data-activity-error hidden class="mt-8 text-sm text-muted">Activity is unavailable right now. You can
+        <a href="https://github.com/joshayala" target="_blank" rel="noopener"
+          class="text-accent underline-offset-4 hover:underline">view it on GitHub</a>.
+      </p>
+      <noscript>
+        <p class="mt-8 text-sm text-muted">Enable JavaScript to see my activity, or
+          <a href="https://github.com/joshayala" class="text-accent underline-offset-4 hover:underline">view it on
+            GitHub</a>.
+        </p>
+      </noscript>
     </section>
 
     <!-- Tech -->

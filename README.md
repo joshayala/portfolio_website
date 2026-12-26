@@ -37,6 +37,16 @@ npm run build     # outputs the deployable site to dist/
 
 Tailwind classes are only picked up from files listed with `@source` in `src/styles.css`. Add any new HTML or JS files there.
 
+## GitHub activity
+The Activity section is rendered by `js/activity.js` from `data/activity.json`.
+
++ `.github/workflows/activity.yml` runs daily (06:17 UTC) and can be run manually from the repo's **Actions** tab.
++ It runs `scripts/fetch-activity.mjs`, which uses the workflow's built-in `GITHUB_TOKEN` (no personal token needed) to query the GitHub GraphQL API, and commits `data/activity.json` only when it changes. That commit triggers a Cloudflare Pages deploy.
++ Private work is included only as anonymous daily counts (the "Include private contributions on my profile" setting). Only public repositories are listed by name; `portfolio_website` is excluded.
++ To refresh the data locally with the GitHub CLI: `GITHUB_TOKEN=$(gh auth token) npm run activity`
+
+Because the workflow commits to `main`, run `git pull` before starting a new branch.
+
 ## Deployment
 The site is deployed by Cloudflare Pages from the `main` branch. Pull request branches get preview deployments.
 

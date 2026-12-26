@@ -6,8 +6,9 @@
   "license": "MIT",
   "scripts": {
     "dev": "tailwindcss -i ./src/styles.css -o ./assets/site.css --watch",
-    "build": "rm -rf dist && mkdir -p dist/assets && cp -R index.html images js dist/ && tailwindcss -i ./src/styles.css -o ./dist/assets/site.css --minify",
-    "preview": "npm run build && python3 -m http.server 8080 --directory dist"
+    "build": "rm -rf dist && mkdir -p dist/assets && cp -R index.html images js data dist/ && tailwindcss -i ./src/styles.css -o ./dist/assets/site.css --minify",
+    "preview": "npm run build && python3 -m http.server 8080 --directory dist",
+    "activity": "node scripts/fetch-activity.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
