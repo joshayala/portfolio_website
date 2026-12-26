@@ -9,6 +9,8 @@ Project has been revised to include new ongoing projects and remove other smalle
 ## Revision December 2026
 Tailwind moved from the Play CDN to a compiled build, unused files were removed, images were converted to optimized WebP, and SEO/social meta tags were added.
 
+The design was then refreshed: a calmer palette with a muted teal accent, a light/dark toggle that remembers the visitor's choice, a sticky header with a mobile hamburger menu, consistent project cards, and grouped technologies. Site JavaScript lives in `js/main.js`.
+
 ## Project Goals
 + To Build a portfolio website using HTML and CSS
 + Add at least one interactive feature using JavaScript

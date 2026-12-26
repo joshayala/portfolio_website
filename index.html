@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" class="dark:bg-neutral-950 bg-white dark:text-neutral-100 text-neutral-900">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Joshua Ayala • Portfolio</title>
   <meta name="description"
-    content="Joshua Ayala is a front-end engineer and WordPress developer in Atlanta, GA, building fast, accessible websites, WordPress plugins, and Laravel and React apps." />
+    content="Joshua Ayala is a full-stack and WordPress developer in Atlanta, GA, building WordPress plugins, Laravel and React web apps, and native macOS tools." />
   <link rel="canonical" href="https://joshuaayala.com/" />
+  <meta name="theme-color" content="#fafaf9" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://joshuaayala.com/" />
   <meta property="og:title" content="Joshua Ayala • Portfolio" />
   <meta property="og:description"
-    content="Front-end engineer and WordPress developer in Atlanta, GA, building fast, accessible websites, WordPress plugins, and Laravel and React apps." />
+    content="Full-stack and WordPress developer in Atlanta, GA, building WordPress plugins, Laravel and React web apps, and native macOS tools." />
   <meta property="og:image" content="https://joshuaayala.com/images/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="1200" />
@@ -22,179 +23,383 @@
 
   <link rel="icon" href="./images/apple-touch-icon-new.png" />
   <link rel="apple-touch-icon" href="./images/apple-touch-icon-new.png" />
-  <link rel="stylesheet" href="./assets/site.css" />
   <script>
-    // Tailwind Dark Mode – follow system preference
-    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      document.documentElement.classList.add('dark');
-    }
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-      if (e.matches) document.documentElement.classList.add('dark');
-      else document.documentElement.classList.remove('dark');
-    });
+    // Apply the theme before first paint to avoid a flash of the wrong colors.
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) { }
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+    })();
   </script>
+  <link rel="stylesheet" href="./assets/site.css" />
+  <script src="./js/main.js" defer></script>
 </head>
 
-<body class="font-sans tracking-tight fade-in">
+<body id="top" class="bg-bg font-sans text-fg antialiased fade-in">
+
+  <a href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-fg focus:px-4 focus:py-2 focus:text-sm focus:text-bg">Skip
+    to content</a>
 
   <!-- Header -->
-  <header class="max-w-4xl mx-auto py-10 px-4 flex justify-between items-center">
-    <h1 class="text-xl font-semibold">Joshua Ayala</h1>
-    <nav class="flex gap-6 text-sm">
-      <a href="#bio" class="hover:opacity-70">Bio</a>
-      <a href="#work" class="hover:opacity-70">Work</a>
-      <a href="#tech" class="hover:opacity-70">Tech</a>
-      <a href="#contact" class="hover:opacity-70">Contact</a>
+  <header data-site-header class="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-4xl items-center justify-between px-5 sm:px-6">
+      <a href="#top" class="text-base font-semibold tracking-tight whitespace-nowrap">Joshua Ayala</a>
+
+      <div class="flex items-center gap-1 sm:gap-6">
+        <nav aria-label="Primary" class="hidden sm:block">
+          <ul class="flex items-center gap-6 text-sm">
+            <li><a href="#about" class="text-muted transition-colors hover:text-fg">About</a></li>
+            <li><a href="#work" class="text-muted transition-colors hover:text-fg">Work</a></li>
+            <li><a href="#tech" class="text-muted transition-colors hover:text-fg">Tech</a></li>
+            <li><a href="#contact" class="text-muted transition-colors hover:text-fg">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"
+          class="inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-fg">
+          <!-- Moon (shown in light mode) -->
+          <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <!-- Sun (shown in dark mode) -->
+          <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <button type="button" data-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"
+          class="group -mr-2 inline-flex size-10 items-center justify-center rounded-full text-fg transition-colors hover:bg-fg/5 sm:hidden">
+          <span class="relative block h-3.5 w-5" aria-hidden="true">
+            <span
+              class="absolute top-0 left-0 h-0.5 w-5 rounded-full bg-current motion-safe:transition-transform motion-safe:duration-200 group-aria-expanded:translate-y-1.5 group-aria-expanded:rotate-45"></span>
+            <span
+              class="absolute top-1.5 left-0 h-0.5 w-5 rounded-full bg-current motion-safe:transition-opacity motion-safe:duration-200 group-aria-expanded:opacity-0"></span>
+            <span
+              class="absolute top-3 left-0 h-0.5 w-5 rounded-full bg-current motion-safe:transition-transform motion-safe:duration-200 group-aria-expanded:-translate-y-1.5 group-aria-expanded:-rotate-45"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <nav id="mobile-menu" aria-label="Mobile" hidden
+      class="border-t border-line sm:hidden motion-safe:transition-[opacity,translate] motion-safe:duration-200 starting:-translate-y-1 starting:opacity-0">
+      <ul class="mx-auto max-w-4xl px-3 py-2">
+        <li><a href="#about" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">About</a></li>
+        <li><a href="#work" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Work</a></li>
+        <li><a href="#tech" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Tech</a></li>
+        <li><a href="#contact" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Contact</a></li>
+      </ul>
     </nav>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4">
+  <main id="main" class="mx-auto max-w-4xl px-5 sm:px-6">
 
-    <!-- Bio -->
-    <section id="bio" class="py-16 grid sm:grid-cols-2 gap-10 items-center fade-in">
-      <img src="./images/headshot.webp" alt="Portrait of Joshua Ayala" width="900" height="1350" fetchpriority="high"
-        class="w-60 mx-auto md:w-full rounded-2xl object-cover shadow-lg" />
-      <div>
-        <h2 id="greeting" class="text-4xl font-bold mb-4">Good Morning</h2>
-        <p class="opacity-80 leading-relaxed">
-          I’m a front-end engineer and WordPress developer with a background in music and photography. I bring a creative eye to
-          development, focusing on performance, accessibility, and clean design. Currently, I'm production-hardening a
-          former React project by integrating new features and elevating the codebase to real-world standards. Beyond my primary work, 
-          I'm collaborating on open-source projects to help build community-driven tools. Based in Atlanta, GA.
-        </p>
+    <!-- About -->
+    <section id="about" class="scroll-mt-20 pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div
+        class="grid items-center gap-8 sm:grid-cols-[minmax(0,1fr)_13rem] sm:gap-12 md:grid-cols-[minmax(0,1fr)_16rem]">
+        <img src="./images/headshot.webp" alt="Portrait of Joshua Ayala" width="900" height="1350" fetchpriority="high"
+          class="size-24 rounded-full object-cover object-[50%_20%] ring-1 ring-line sm:order-last sm:aspect-[4/5] sm:size-auto sm:w-full sm:rounded-2xl" />
+        <div>
+          <p id="greeting" class="text-sm font-medium text-accent">Hello</p>
+          <h1 class="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">Joshua Ayala</h1>
+          <p class="mt-3 text-lg text-fg/80">Full-stack &amp; WordPress developer based in Atlanta, GA.</p>
+          <div class="mt-6 max-w-prose space-y-4 leading-relaxed text-muted">
+            <p>With a background in music and photography, I bring a creative eye to development, focusing on
+              performance, accessibility, and clean design.</p>
+            <p>Currently, I'm production-hardening a former React project by integrating new features and elevating the
+              codebase to real-world standards. Beyond my primary work, I'm collaborating on open-source projects to
+              help build community-driven tools.</p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#work"
+              class="inline-flex items-center rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85">View
+              my work</a>
+            <a href="https://github.com/joshayala" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-2.5 text-sm font-medium transition-colors hover:border-fg/30 sm:px-5">
+              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+              <span class="sr-only sm:not-sr-only">GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/joshuaayala-dev/" target="_blank" rel="noopener"
+              class="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-2.5 text-sm font-medium transition-colors hover:border-fg/30 sm:px-5">
+              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+              <span class="sr-only sm:not-sr-only">LinkedIn</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
-
-    <hr class="border-neutral-300 dark:border-neutral-800 my-12" />
 
     <!-- Work -->
-    <section id="work" class="py-16 fade-in">
-      <h2 class="text-3xl font-bold mb-10">Work</h2>
+    <section id="work" class="scroll-mt-20 py-16 sm:py-20">
+      <h2 class="mb-8 text-xs font-semibold tracking-[0.16em] text-subtle uppercase">Selected work</h2>
 
-      <!-- GRID LAYOUT -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+      <div class="grid gap-6 sm:grid-cols-2">
+
+        <!-- Project: Caepo (featured) -->
+        <article
+          class="flex flex-col rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-accent/40 sm:col-span-2 sm:flex-row sm:gap-3">
+          <div
+            class="flex aspect-[16/10] items-center justify-center overflow-hidden rounded-xl bg-bg ring-1 ring-line sm:w-1/2 sm:shrink-0">
+            <img src="images/project-caepo.svg" alt="Caepo app icon" width="112" height="112" loading="lazy"
+              decoding="async" class="size-24 drop-shadow-lg sm:size-28" />
+          </div>
+          <div class="flex flex-1 flex-col px-2 pt-4 pb-2 sm:px-3 sm:pt-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-base font-semibold">Caepo</h3>
+              <span
+                class="rounded-full border border-accent/25 bg-accent-soft px-2 py-0.5 text-[0.6875rem] font-medium text-accent">New</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">A real-time, system-wide audio transposer for macOS.
+              Shift the pitch of any app, or just one, without changing playback speed. Powered by the Rubber Band R3
+              engine with low-latency Video and Music modes.</p>
+            <p class="mt-3 text-xs text-subtle">Swift · SwiftUI · Core Audio · Rubber Band R3</p>
+            <div class="mt-auto flex gap-5 pt-5 text-sm font-medium">
+              <a href="https://github.com/joshayala/Caepo/releases/latest" target="_blank" rel="noopener"
+                aria-label="Download Caepo for macOS"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Download
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10M7 17 17 7" />
+                </svg></a>
+              <a href="https://github.com/joshayala/Caepo" target="_blank" rel="noopener"
+                aria-label="Caepo source code on GitHub"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Source
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10M7 17 17 7" />
+                </svg></a>
+            </div>
+          </div>
+        </article>
 
         <!-- Project: URLess -->
-        <div class="rounded-xl overflow-hidden shadow hover:shadow-lg transition-shadow p-4 bg-white dark:bg-neutral-900">
-          <img src="images/project-urless.webp" alt="URLess home page with a URL input and Shorten button" width="1200"
-            height="750" loading="lazy" decoding="async" class="rounded-lg mb-4" />
-          <h3 class="text-lg font-semibold mb-1 flex items-center gap-2">
-            URLess
-            <span
-              class="text-xs px-2 py-1 rounded-full bg-green-200 text-green-900 dark:bg-green-700 dark:text-neutral-100">Re-Deployed</span>
-          </h3>
-          <p class="text-sm opacity-70 mb-4">Laravel • PHP • PostgreSQL</p>
-          <p class="text-xs opacity-60 mb-4 leading-relaxed">A clean, minimal URL shortener built with Laravel.</p>
-          <div class="flex gap-4 text-blue-600 dark:text-blue-400 text-sm font-medium">
-            <a href="https://urless.laravel.cloud/" target="_blank" class="hover:underline">Live</a>
-            <a href="https://github.com/joshayala/urless" target="_blank" class="hover:underline">GitHub</a>
+        <article
+          class="flex flex-col rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-accent/40">
+          <div class="aspect-[16/10] overflow-hidden rounded-xl bg-bg ring-1 ring-line">
+            <img src="images/project-urless.webp" alt="URLess home page with a URL input and Shorten button"
+              width="1200" height="750" loading="lazy" decoding="async" class="size-full object-cover object-top" />
           </div>
-        </div>
+          <div class="flex flex-1 flex-col px-2 pt-4 pb-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-base font-semibold">URLess</h3>
+              <span
+                class="rounded-full border border-accent/25 bg-accent-soft px-2 py-0.5 text-[0.6875rem] font-medium text-accent">Re-deployed</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">A clean, minimal URL shortener built with Laravel.</p>
+            <p class="mt-3 text-xs text-subtle">Laravel · PHP · PostgreSQL</p>
+            <div class="mt-auto flex gap-5 pt-5 text-sm font-medium">
+              <a href="https://urless.laravel.cloud/" target="_blank" rel="noopener" aria-label="URLess live site"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Live site
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10M7 17 17 7" />
+                </svg></a>
+              <a href="https://github.com/joshayala/urless" target="_blank" rel="noopener"
+                aria-label="URLess source code on GitHub"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Source
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10M7 17 17 7" />
+                </svg></a>
+            </div>
+          </div>
+        </article>
 
-        <!-- Project: BannerFlux Plugin -->
-        <div
-          class="rounded-xl overflow-hidden shadow hover:shadow-lg transition-shadow p-4 bg-white dark:bg-neutral-900">
-          <img src="images/project-bannerflux.webp" alt="BannerFlux announcement banner across the top of a WordPress site"
-            width="1200" height="139" loading="lazy" decoding="async" class="rounded-lg mb-4" />
-          <h3 class="text-lg font-semibold mb-1 flex items-center gap-2">
-            BannerFlux
-          </h3>
-          <p class="text-sm opacity-70 mb-4">WordPress • PHP • Admin UI</p>
-          <p class="text-xs opacity-60 mb-4 leading-relaxed">A lightweight plugin that displays a customizable
-            announcement banner across the front end of any WordPress site. Editors configure the message, banner type,
-            and optional CTA link from the WP admin panel.</p>
-          <div class="flex gap-4 text-blue-600 dark:text-blue-400 text-sm font-medium">
-            <a href="https://github.com/joshayala/bannerflux" target="_blank" class="hover:underline">GitHub</a>
+        <!-- Project: BannerFlux -->
+        <article
+          class="flex flex-col rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-accent/40">
+          <div class="flex aspect-[16/10] items-center overflow-hidden rounded-xl bg-bg p-4 ring-1 ring-line">
+            <img src="images/project-bannerflux.webp"
+              alt="BannerFlux announcement banner across the top of a WordPress site" width="1200" height="139"
+              loading="lazy" decoding="async" class="w-full rounded-md shadow-sm ring-1 ring-line" />
           </div>
-        </div>
+          <div class="flex flex-1 flex-col px-2 pt-4 pb-2">
+            <h3 class="text-base font-semibold">BannerFlux</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">A lightweight plugin that displays a customizable
+              announcement banner across the front end of any WordPress site. Editors configure the message, banner
+              type, and optional CTA link from the WP admin panel.</p>
+            <p class="mt-3 text-xs text-subtle">WordPress · PHP · Admin UI</p>
+            <div class="mt-auto flex gap-5 pt-5 text-sm font-medium">
+              <a href="https://github.com/joshayala/bannerflux" target="_blank" rel="noopener"
+                aria-label="BannerFlux source code on GitHub"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Source
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10M7 17 17 7" />
+                </svg></a>
+            </div>
+          </div>
+        </article>
 
-        <!-- Project: Reddit Clone -->
-        <div
-          class="rounded-xl overflow-hidden shadow hover:shadow-lg transition-shadow p-4 bg-white dark:bg-neutral-900">
-          <img src="images/project-fauxreddit.webp" alt="FauxReddit home page showing a post feed and subreddit list"
-            width="1200" height="685" loading="lazy" decoding="async" class="rounded-lg mb-4" />
-          <h3 class="text-lg font-semibold mb-1">
-            FauxReddit
-            <span class="text-xs px-2 py-1 rounded-full bg-purple-200 text-purple-900 dark:bg-purple-700 dark:text-neutral-100">Revamped</span>
-          </h3>
-          <p class="text-sm opacity-70 mb-4">React • Redux • Reddit API • Vite</p>
-          <p class="text-xs opacity-60 mb-4 leading-relaxed">A Reddit clone built with React and Redux, utilizing the Reddit API for data fetching and Vite for fast development.</p>
-          <div class="flex gap-4 text-blue-600 dark:text-blue-400 text-sm font-medium">
-            <a href="https://fauxreddit.netlify.app" target="_blank" class="hover:underline">Live</a>
-            <a href="https://github.com/joshayala/fauxReddit" target="_blank" class="hover:underline">GitHub</a>
+        <!-- Project: FauxReddit -->
+        <article
+          class="flex flex-col rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-accent/40">
+          <div class="aspect-[16/10] overflow-hidden rounded-xl bg-bg ring-1 ring-line">
+            <img src="images/project-fauxreddit.webp" alt="FauxReddit home page showing a post feed and subreddit list"
+              width="1200" height="685" loading="lazy" decoding="async" class="size-full object-cover object-top" />
           </div>
-        </div>
+          <div class="flex flex-1 flex-col px-2 pt-4 pb-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-base font-semibold">FauxReddit</h3>
+              <span
+                class="rounded-full border border-accent/25 bg-accent-soft px-2 py-0.5 text-[0.6875rem] font-medium text-accent">Revamped</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-muted">A Reddit clone built with React and Redux, utilizing the
+              Reddit API for data fetching and Vite for fast development.</p>
+            <p class="mt-3 text-xs text-subtle">React · Redux · Reddit API · Vite</p>
+            <div class="mt-auto flex gap-5 pt-5 text-sm font-medium">
+              <a href="https://fauxreddit.netlify.app" target="_blank" rel="noopener" aria-label="FauxReddit live site"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Live site
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10M7 17 17 7" />
+                </svg></a>
+              <a href="https://github.com/joshayala/fauxReddit" target="_blank" rel="noopener"
+                aria-label="FauxReddit source code on GitHub"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Source
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10M7 17 17 7" />
+                </svg></a>
+            </div>
+          </div>
+        </article>
 
         <!-- Project: Appointment Planner -->
-        <div
-          class="rounded-xl overflow-hidden shadow hover:shadow-lg transition-shadow p-4 bg-white dark:bg-neutral-900">
-          <img src="images/project-appointment-planner.webp" alt="Appointment Planner contact form and contact list"
-            width="1200" height="750" loading="lazy" decoding="async" class="rounded-lg mb-4" />
-          <h3 class="text-lg font-semibold mb-1">Appointment Planner App</h3>
-          <p class="text-sm opacity-70 mb-4">React Router • SPA</p>
-          <p class="text-xs opacity-60 mb-4 leading-relaxed">A single-page application for managing appointments, built with React Router.</p>
-          <div class="flex gap-4 text-blue-600 dark:text-blue-400 text-sm font-medium">
-            <a href="https://appointmentplanner-ja.netlify.app/" target="_blank" class="hover:underline">Live</a>
-            <a href="https://github.com/joshayala/appointment_planner" target="_blank"
-              class="hover:underline">GitHub</a>
+        <article
+          class="flex flex-col rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-accent/40">
+          <div class="aspect-[16/10] overflow-hidden rounded-xl bg-bg ring-1 ring-line">
+            <img src="images/project-appointment-planner.webp" alt="Appointment Planner contact form and contact list"
+              width="1200" height="750" loading="lazy" decoding="async" class="size-full object-cover object-top" />
           </div>
-        </div>
+          <div class="flex flex-1 flex-col px-2 pt-4 pb-2">
+            <h3 class="text-base font-semibold">Appointment Planner</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">A single-page application for managing appointments,
+              built with React Router.</p>
+            <p class="mt-3 text-xs text-subtle">React Router · SPA</p>
+            <div class="mt-auto flex gap-5 pt-5 text-sm font-medium">
+              <a href="https://appointmentplanner-ja.netlify.app/" target="_blank" rel="noopener"
+                aria-label="Appointment Planner live site"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Live site
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10M7 17 17 7" />
+                </svg></a>
+              <a href="https://github.com/joshayala/appointment_planner" target="_blank" rel="noopener"
+                aria-label="Appointment Planner source code on GitHub"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Source
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10M7 17 17 7" />
+                </svg></a>
+            </div>
+          </div>
+        </article>
 
       </div>
     </section>
-
-    <hr class="border-neutral-300 dark:border-neutral-800 my-12" />
 
     <!-- Tech -->
-    <section id="tech" class="py-16 text-center fade-in">
-      <h2 class="text-3xl font-bold mb-10">Technologies</h2>
-      <div class="flex flex-wrap justify-center gap-3">
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">HTML</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">CSS</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">JavaScript</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">React.js</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">Redux</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">TypeScript</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">Git</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">WordPress</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">MySQL</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">PHP</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">Alpine.js</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">Laravel</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">SQLite</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">PostgreSQL</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">Tailwind CSS</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">Vite</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">Railway</span>
-        <span class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 rounded-full text-sm">Laravel Cloud</span>
-      </div>
+    <section id="tech" class="scroll-mt-20 py-16 sm:py-20">
+      <h2 class="mb-8 text-xs font-semibold tracking-[0.16em] text-subtle uppercase">Technologies</h2>
+      <dl class="divide-y divide-line border-y border-line">
+        <div class="grid gap-3 py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+          <dt class="pt-1 text-sm font-medium">Frontend</dt>
+          <dd class="flex flex-wrap gap-2">
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">HTML</span>
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">CSS</span>
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">JavaScript</span>
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">TypeScript</span>
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">React</span>
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">Redux</span>
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">Alpine.js</span>
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">Tailwind CSS</span>
+          </dd>
+        </div>
+        <div class="grid gap-3 py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+          <dt class="pt-1 text-sm font-medium">Backend &amp; CMS</dt>
+          <dd class="flex flex-wrap gap-2">
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">PHP</span>
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">Laravel</span>
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">WordPress</span>
+          </dd>
+        </div>
+        <div class="grid gap-3 py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+          <dt class="pt-1 text-sm font-medium">macOS apps</dt>
+          <dd class="flex flex-wrap gap-2">
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">Swift</span>
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">SwiftUI</span>
+          </dd>
+        </div>
+        <div class="grid gap-3 py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+          <dt class="pt-1 text-sm font-medium">Databases</dt>
+          <dd class="flex flex-wrap gap-2">
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">MySQL</span>
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">PostgreSQL</span>
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">SQLite</span>
+          </dd>
+        </div>
+        <div class="grid gap-3 py-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+          <dt class="pt-1 text-sm font-medium">Tooling &amp; hosting</dt>
+          <dd class="flex flex-wrap gap-2">
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">Git</span>
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">Vite</span>
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">Railway</span>
+            <span class="rounded-md bg-fg/5 px-2.5 py-1 text-sm text-muted">Laravel Cloud</span>
+          </dd>
+        </div>
+      </dl>
     </section>
 
-    <hr class="border-neutral-300 dark:border-neutral-800 my-12" />
-
     <!-- Contact -->
-    <footer id="contact" class="text-center py-16 fade-in">
-      <p class="opacity-60 mb-6">Say hello</p>
-      <div class="flex justify-center gap-10 text-blue-600 dark:text-blue-400 font-medium">
-        <a href="https://www.linkedin.com/in/joshuaayala-dev/" target="_blank"
-          class="hover:underline">LinkedIn</a>
-        <a href="https://github.com/joshayala" target="_blank" class="hover:underline">GitHub</a>
+    <section id="contact" class="scroll-mt-20 py-16 sm:py-20">
+      <h2 class="mb-8 text-xs font-semibold tracking-[0.16em] text-subtle uppercase">Contact</h2>
+      <p class="text-2xl font-semibold tracking-tight sm:text-3xl">Say hello.</p>
+      <p class="mt-3 max-w-prose leading-relaxed text-muted">Connect with me on LinkedIn or browse my code on GitHub.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="https://www.linkedin.com/in/joshuaayala-dev/" target="_blank" rel="noopener"
+          class="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-85">
+          <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+          </svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/joshayala" target="_blank" rel="noopener"
+          class="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-medium transition-colors hover:border-fg/30">
+          <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+          GitHub
+        </a>
       </div>
-    </footer>
+    </section>
 
   </main>
 
-  <script>
-    // Dynamic Greeting
-    function setGreeting() {
-      const hour = new Date().getHours();
-      let text = "Good Evening";
-      if (hour < 12) text = "Good Morning";
-      else if (hour < 18) text = "Good Afternoon";
-      document.getElementById('greeting').textContent = text;
-    }
-    setGreeting();
-  </script>
+  <footer class="border-t border-line">
+    <div
+      class="mx-auto flex max-w-4xl flex-col gap-2 px-5 py-8 text-sm text-subtle sm:flex-row sm:justify-between sm:px-6">
+      <p>© <span data-year>2026</span> Joshua Ayala</p>
+      <p>Built with HTML &amp; Tailwind CSS. Hosted on Cloudflare Pages.</p>
+    </div>
+  </footer>
+
 </body>
 
 </html>
