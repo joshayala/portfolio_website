@@ -1,0 +1,4 @@
+node_modules/
+dist/
+assets/site.css
+.DS_Store

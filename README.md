@@ -6,6 +6,9 @@ The Purpose of this project is to build a static portfolio website, where other 
 ## Revision December 2025
 Project has been revised to include new ongoing projects and remove other smaller projects that can be found on Github. Project also now includes Tailwind and has replaced removed older CSS methods.
 
+## Revision December 2026
+Tailwind moved from the Play CDN to a compiled build, unused files were removed, images were converted to optimized WebP, and SEO/social meta tags were added.
+
 ## Project Goals
 + To Build a portfolio website using HTML and CSS
 + Add at least one interactive feature using JavaScript
@@ -16,10 +19,28 @@ Project has been revised to include new ongoing projects and remove other smalle
 
 ## Technologies
 + HTML
-+ CSS
-+ Tailwind CSS
++ Tailwind CSS v4 (compiled with the Tailwind CLI)
 + JavaScript
-+ Node.js
++ Cloudflare Pages
+
+## Development
+Requires Node.js 24 (pinned in `.nvmrc`; run `nvm use` first).
+
+```
+npm install
+npm run dev       # watches and compiles Tailwind to assets/site.css; open index.html in a browser
+npm run preview   # production build served at http://localhost:8080
+npm run build     # outputs the deployable site to dist/
+```
+
+Tailwind classes are only picked up from files listed with `@source` in `src/styles.css`. Add any new HTML or JS files there.
+
+## Deployment
+The site is deployed by Cloudflare Pages from the `main` branch. Pull request branches get preview deployments.
+
++ Build command: `npm run build`
++ Build output directory: `dist`
++ Node.js version: read from `.nvmrc`
 
 ## How to use
 To view the website, click the follwing link:

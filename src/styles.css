@@ -1,0 +1,14 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+
+/* Fade-in animation */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 0.9s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
