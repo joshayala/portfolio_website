@@ -4,7 +4,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Joshua Ayala • Portfolio</title>
+  <meta name="description"
+    content="Joshua Ayala is a front-end engineer and WordPress developer in Atlanta, GA, building fast, accessible websites, WordPress plugins, and Laravel and React apps." />
+  <link rel="canonical" href="https://joshuaayala.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://joshuaayala.com/" />
+  <meta property="og:title" content="Joshua Ayala • Portfolio" />
+  <meta property="og:description"
+    content="Front-end engineer and WordPress developer in Atlanta, GA, building fast, accessible websites, WordPress plugins, and Laravel and React apps." />
+  <meta property="og:image" content="https://joshuaayala.com/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1200" />
+  <meta property="og:image:alt" content="Portrait of Joshua Ayala" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" href="./images/apple-touch-icon-new.png" />
+  <link rel="apple-touch-icon" href="./images/apple-touch-icon-new.png" />
+  <link rel="stylesheet" href="./assets/site.css" />
   <script>
     // Tailwind Dark Mode – follow system preference
     if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
@@ -15,23 +33,6 @@
       else document.documentElement.classList.remove('dark');
     });
   </script>
-
-  <style>
-    /* Fade-in animation */
-    .fade-in {
-      opacity: 0;
-      animation: fadeIn 0.9s ease forwards;
-    }
-
-    @keyframes fadeIn {
-      to {
-        opacity: 1;
-      }
-    }
-  </style>
-
-  <title>Joshua Ayala • Portfolio</title>
-  <link rel="icon" href="./images/apple-touch-icon-new.png" />
 </head>
 
 <body class="font-sans tracking-tight fade-in">
@@ -51,7 +52,8 @@
 
     <!-- Bio -->
     <section id="bio" class="py-16 grid sm:grid-cols-2 gap-10 items-center fade-in">
-      <img src="./images/D82A7956.JPG" alt="Joshua" class="w-60 mx-auto md:w-full rounded-2xl object-cover shadow-lg" />
+      <img src="./images/headshot.webp" alt="Portrait of Joshua Ayala" width="900" height="1350" fetchpriority="high"
+        class="w-60 mx-auto md:w-full rounded-2xl object-cover shadow-lg" />
       <div>
         <h2 id="greeting" class="text-4xl font-bold mb-4">Good Morning</h2>
         <p class="opacity-80 leading-relaxed">
@@ -74,7 +76,8 @@
 
         <!-- Project: URLess -->
         <div class="rounded-xl overflow-hidden shadow hover:shadow-lg transition-shadow p-4 bg-white dark:bg-neutral-900">
-          <img src="images/desktop.png" class="rounded-lg mb-4" />
+          <img src="images/project-urless.webp" alt="URLess home page with a URL input and Shorten button" width="1200"
+            height="750" loading="lazy" decoding="async" class="rounded-lg mb-4" />
           <h3 class="text-lg font-semibold mb-1 flex items-center gap-2">
             URLess
             <span
@@ -91,7 +94,8 @@
         <!-- Project: BannerFlux Plugin -->
         <div
           class="rounded-xl overflow-hidden shadow hover:shadow-lg transition-shadow p-4 bg-white dark:bg-neutral-900">
-          <img src="images/info-banner.png" class="rounded-lg mb-4" />
+          <img src="images/project-bannerflux.webp" alt="BannerFlux announcement banner across the top of a WordPress site"
+            width="1200" height="139" loading="lazy" decoding="async" class="rounded-lg mb-4" />
           <h3 class="text-lg font-semibold mb-1 flex items-center gap-2">
             BannerFlux
           </h3>
@@ -107,7 +111,8 @@
         <!-- Project: Reddit Clone -->
         <div
           class="rounded-xl overflow-hidden shadow hover:shadow-lg transition-shadow p-4 bg-white dark:bg-neutral-900">
-          <img src="images/fauxreddit-home-page.png" class="rounded-lg mb-4" />
+          <img src="images/project-fauxreddit.webp" alt="FauxReddit home page showing a post feed and subreddit list"
+            width="1200" height="685" loading="lazy" decoding="async" class="rounded-lg mb-4" />
           <h3 class="text-lg font-semibold mb-1">
             FauxReddit
             <span class="text-xs px-2 py-1 rounded-full bg-purple-200 text-purple-900 dark:bg-purple-700 dark:text-neutral-100">Revamped</span>
@@ -123,7 +128,8 @@
         <!-- Project: Appointment Planner -->
         <div
           class="rounded-xl overflow-hidden shadow hover:shadow-lg transition-shadow p-4 bg-white dark:bg-neutral-900">
-          <img src="images/appointment_planner.png" class="rounded-lg mb-4" />
+          <img src="images/project-appointment-planner.webp" alt="Appointment Planner contact form and contact list"
+            width="1200" height="750" loading="lazy" decoding="async" class="rounded-lg mb-4" />
           <h3 class="text-lg font-semibold mb-1">Appointment Planner App</h3>
           <p class="text-sm opacity-70 mb-4">React Router • SPA</p>
           <p class="text-xs opacity-60 mb-4 leading-relaxed">A single-page application for managing appointments, built with React Router.</p>
