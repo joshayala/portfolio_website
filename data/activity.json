@@ -1,16 +1,9 @@
 {
-  "generatedAt": "2026-12-26T21:11:33.198Z",
+  "generatedAt": "2026-12-27T05:45:42.733Z",
   "login": "joshayala",
   "calendar": {
-    "start": "2025-12-21",
+    "start": "2025-12-28",
     "counts": [
-      0,
-      4,
-      7,
-      0,
-      0,
-      0,
-      0,
       0,
       1,
       2,
@@ -374,12 +367,13 @@
       3,
       3,
       0,
-      15
+      26,
+      3
     ]
   },
   "stats": {
-    "total": 693,
-    "activeDays": 122,
+    "total": 707,
+    "activeDays": 121,
     "longestStreak": 5,
     "busiestMonth": {
       "month": "2026-06",
@@ -388,28 +382,28 @@
   },
   "recentRepos": [
     {
-      "name": "Caepo",
-      "url": "https://github.com/joshayala/Caepo",
-      "description": "Real-time, system-wide audio transposer for macOS powered by Rubber Band R3.",
-      "language": "Swift",
-      "languageColor": "#F05138",
-      "pushedAt": "2026-12-25T04:49:42Z"
+      "name": "jamming",
+      "url": "https://github.com/joshayala/jamming",
+      "description": null,
+      "language": "JavaScript",
+      "languageColor": "#f1e05a",
+      "pushedAt": "2026-12-27T04:12:04Z"
     },
     {
-      "name": "jayala",
-      "url": "https://github.com/joshayala/jayala",
-      "description": "A web-optimized video compressor CLI toolkit that squeezes any video down to a target size (1 MB by default) while keeping the best possible quality, using two-pass H.264 encoding.",
-      "language": "Python",
-      "languageColor": "#3572A5",
-      "pushedAt": "2026-07-16T17:01:01Z"
+      "name": "appointment_planner",
+      "url": "https://github.com/joshayala/appointment_planner",
+      "description": null,
+      "language": "JavaScript",
+      "languageColor": "#f1e05a",
+      "pushedAt": "2026-12-26T22:38:14Z"
     },
     {
-      "name": "URLess",
-      "url": "https://github.com/joshayala/URLess",
-      "description": "A clean, minimal URL shortener built with Laravel.",
-      "language": "PHP",
-      "languageColor": "#4F5D95",
-      "pushedAt": "2026-05-22T21:47:25Z"
+      "name": "mixedMessages",
+      "url": "https://github.com/joshayala/mixedMessages",
+      "description": null,
+      "language": "JavaScript",
+      "languageColor": "#f1e05a",
+      "pushedAt": "2026-12-26T22:21:41Z"
     }
   ]
 }
