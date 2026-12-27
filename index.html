@@ -56,6 +56,7 @@
             <li><a href="#activity" class="text-muted transition-colors hover:text-fg">Activity</a></li>
             <li><a href="#tech" class="text-muted transition-colors hover:text-fg">Tech</a></li>
             <li><a href="#contact" class="text-muted transition-colors hover:text-fg">Contact</a></li>
+            <li><a href="archive.html" class="text-muted transition-colors hover:text-fg">Archive</a></li>
           </ul>
         </nav>
 
@@ -98,6 +99,7 @@
         <li><a href="#activity" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Activity</a></li>
         <li><a href="#tech" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Tech</a></li>
         <li><a href="#contact" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Contact</a></li>
+        <li><a href="archive.html" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Archive</a></li>
       </ul>
     </nav>
   </header>
@@ -291,32 +293,37 @@
           </div>
         </article>
 
-        <!-- Project: Appointment Planner -->
+        <!-- Archive: early projects -->
         <article
-          class="flex flex-col rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-accent/40">
-          <div class="aspect-[16/10] overflow-hidden rounded-xl bg-bg ring-1 ring-line">
-            <img src="images/project-appointment-planner.webp" alt="Appointment Planner contact form and contact list"
-              width="1200" height="750" loading="lazy" decoding="async" class="size-full object-cover object-top" />
+          class="relative flex flex-col rounded-2xl border border-dashed border-line bg-surface p-3 transition-colors hover:border-accent/40">
+          <div class="flex aspect-[16/10] items-center justify-center rounded-xl bg-bg px-8 ring-1 ring-line">
+            <ol class="space-y-4 border-l border-line pl-6 text-sm" aria-label="Archived projects">
+              <li class="relative"><span
+                  class="absolute top-1.5 -left-[1.875rem] size-2.5 rounded-full border-2 border-accent bg-bg"
+                  aria-hidden="true"></span><span class="font-medium">mixedMessages</span> <span
+                  class="text-xs text-subtle">Feb 2024</span></li>
+              <li class="relative"><span
+                  class="absolute top-1.5 -left-[1.875rem] size-2.5 rounded-full border-2 border-accent bg-bg"
+                  aria-hidden="true"></span><span class="font-medium">Jamming</span> <span
+                  class="text-xs text-subtle">May 2024</span></li>
+              <li class="relative"><span
+                  class="absolute top-1.5 -left-[1.875rem] size-2.5 rounded-full border-2 border-accent bg-bg"
+                  aria-hidden="true"></span><span class="font-medium">Appointment Planner</span> <span
+                  class="text-xs text-subtle">May 2024</span></li>
+            </ol>
           </div>
           <div class="flex flex-1 flex-col px-2 pt-4 pb-2">
-            <h3 class="text-base font-semibold">Appointment Planner</h3>
-            <p class="mt-2 text-sm leading-relaxed text-muted">A single-page application for managing appointments,
-              built with React Router.</p>
-            <p class="mt-3 text-xs text-subtle">React Router · SPA</p>
-            <div class="mt-auto flex gap-5 pt-5 text-sm font-medium">
-              <a href="https://appointmentplanner-ja.netlify.app/" target="_blank" rel="noopener"
-                aria-label="Appointment Planner live site"
-                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Live site
+            <h3 class="text-base font-semibold">Archive: where I started</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">My first projects from 2024, kept as I wrote them, with
+              live demos and notes on what I'd do differently now.</p>
+            <p class="mt-3 text-xs text-subtle">JavaScript · React · Spotify API · React Router</p>
+            <div class="mt-auto pt-5 text-sm font-medium">
+              <a href="archive.html"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 after:absolute after:inset-0 after:rounded-2xl hover:underline">Explore
+                the archive
                 <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 7h10v10M7 17 17 7" />
-                </svg></a>
-              <a href="https://github.com/joshayala/appointment_planner" target="_blank" rel="noopener"
-                aria-label="Appointment Planner source code on GitHub"
-                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Source
-                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 7h10v10M7 17 17 7" />
+                  <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg></a>
             </div>
           </div>

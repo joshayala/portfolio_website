@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Archive • Joshua Ayala</title>
+  <meta name="description"
+    content="Early projects by Joshua Ayala from 2024, kept as originally written, with live demos and notes on what he'd do differently now." />
+  <link rel="canonical" href="https://joshuaayala.com/archive" />
+  <meta name="theme-color" content="#fafaf9" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://joshuaayala.com/archive" />
+  <meta property="og:title" content="Archive • Joshua Ayala" />
+  <meta property="og:description"
+    content="Early projects from 2024, kept as originally written, with live demos and notes on what I'd do differently now." />
+  <meta property="og:image" content="https://joshuaayala.com/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1200" />
+  <meta property="og:image:alt" content="Portrait of Joshua Ayala" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" href="./images/apple-touch-icon-new.png" />
+  <link rel="apple-touch-icon" href="./images/apple-touch-icon-new.png" />
+  <script>
+    // Apply the theme before first paint to avoid a flash of the wrong colors.
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) { }
+      var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', dark);
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/site.css" />
+  <script src="./js/main.js" defer></script>
+  <script src="./js/archive.js" defer></script>
+</head>
+
+<body id="top" class="bg-bg font-sans text-fg antialiased fade-in">
+
+  <a href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-fg focus:px-4 focus:py-2 focus:text-sm focus:text-bg">Skip
+    to content</a>
+
+  <!-- Header -->
+  <header data-site-header class="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-4xl items-center justify-between px-5 sm:px-6">
+      <a href="./" class="text-base font-semibold tracking-tight whitespace-nowrap">Joshua Ayala</a>
+
+      <div class="flex items-center gap-1 sm:gap-6">
+        <nav aria-label="Primary" class="hidden sm:block">
+          <ul class="flex items-center gap-6 text-sm">
+            <li><a href="./#about" class="text-muted transition-colors hover:text-fg">About</a></li>
+            <li><a href="./#work" class="text-muted transition-colors hover:text-fg">Work</a></li>
+            <li><a href="./#activity" class="text-muted transition-colors hover:text-fg">Activity</a></li>
+            <li><a href="./#tech" class="text-muted transition-colors hover:text-fg">Tech</a></li>
+            <li><a href="./#contact" class="text-muted transition-colors hover:text-fg">Contact</a></li>
+            <li><a href="archive.html" aria-current="page" class="font-medium text-fg">Archive</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"
+          class="inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-fg">
+          <!-- Moon (shown in light mode) -->
+          <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <!-- Sun (shown in dark mode) -->
+          <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <button type="button" data-menu-button aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"
+          class="group -mr-2 inline-flex size-10 items-center justify-center rounded-full text-fg transition-colors hover:bg-fg/5 sm:hidden">
+          <span class="relative block h-3.5 w-5" aria-hidden="true">
+            <span
+              class="absolute top-0 left-0 h-0.5 w-5 rounded-full bg-current motion-safe:transition-transform motion-safe:duration-200 group-aria-expanded:translate-y-1.5 group-aria-expanded:rotate-45"></span>
+            <span
+              class="absolute top-1.5 left-0 h-0.5 w-5 rounded-full bg-current motion-safe:transition-opacity motion-safe:duration-200 group-aria-expanded:opacity-0"></span>
+            <span
+              class="absolute top-3 left-0 h-0.5 w-5 rounded-full bg-current motion-safe:transition-transform motion-safe:duration-200 group-aria-expanded:-translate-y-1.5 group-aria-expanded:-rotate-45"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <nav id="mobile-menu" aria-label="Mobile" hidden
+      class="border-t border-line sm:hidden motion-safe:transition-[opacity,translate] motion-safe:duration-200 starting:-translate-y-1 starting:opacity-0">
+      <ul class="mx-auto max-w-4xl px-3 py-2">
+        <li><a href="./#about" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">About</a></li>
+        <li><a href="./#work" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Work</a></li>
+        <li><a href="./#activity" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Activity</a></li>
+        <li><a href="./#tech" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Tech</a></li>
+        <li><a href="./#contact" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Contact</a></li>
+        <li><a href="archive.html" aria-current="page"
+            class="block rounded-lg bg-fg/5 px-3 py-3 text-base font-medium text-fg">Archive</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="mx-auto max-w-4xl px-5 sm:px-6">
+
+    <!-- Intro -->
+    <section class="pt-10 pb-10 sm:pt-16 sm:pb-12">
+      <p class="text-xs font-semibold tracking-[0.16em] text-subtle uppercase">Archive</p>
+      <h1 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Where I started</h1>
+      <p class="mt-4 max-w-prose leading-relaxed text-muted">Projects from my first months on Codecademy's Full-Stack
+        Engineer path in 2024, kept as I first wrote them. They're a long way from what I build now, and that's the
+        point. Each README ends with what I'd do differently today.</p>
+    </section>
+
+    <!-- Viewer -->
+    <section class="pb-16 sm:pb-20">
+
+      <!-- Timeline stepper -->
+      <div role="tablist" aria-label="Archived projects" data-archive-tabs class="grid scroll-mt-24 grid-cols-3">
+        <button type="button" role="tab" id="tab-mixed-messages" aria-controls="panel-mixed-messages"
+          aria-selected="true" data-project="mixed-messages" class="group flex flex-col items-start pr-2 text-left">
+          <span class="flex w-full items-center" aria-hidden="true">
+            <span
+              class="size-3.5 shrink-0 rounded-full border-2 border-line bg-surface transition-colors group-hover:border-accent/60 group-aria-selected:border-accent group-aria-selected:bg-accent"></span>
+            <span class="h-px flex-1 bg-line"></span>
+          </span>
+          <span
+            class="mt-3 text-sm font-medium text-muted transition-colors group-hover:text-fg group-aria-selected:text-fg">mixedMessages</span>
+          <span class="mt-0.5 text-xs text-subtle">Feb 2024<span class="hidden sm:inline"> · Node CLI</span></span>
+        </button>
+        <button type="button" role="tab" id="tab-jamming" aria-controls="panel-jamming" aria-selected="false"
+          tabindex="-1" data-project="jamming" class="group flex flex-col items-start pr-2 text-left">
+          <span class="flex w-full items-center" aria-hidden="true">
+            <span
+              class="size-3.5 shrink-0 rounded-full border-2 border-line bg-surface transition-colors group-hover:border-accent/60 group-aria-selected:border-accent group-aria-selected:bg-accent"></span>
+            <span class="h-px flex-1 bg-line"></span>
+          </span>
+          <span
+            class="mt-3 text-sm font-medium text-muted transition-colors group-hover:text-fg group-aria-selected:text-fg">Jamming</span>
+          <span class="mt-0.5 text-xs text-subtle">May 2024<span class="hidden sm:inline"> · React + Spotify
+              API</span></span>
+        </button>
+        <button type="button" role="tab" id="tab-appointment-planner" aria-controls="panel-appointment-planner"
+          aria-selected="false" tabindex="-1" data-project="appointment-planner"
+          class="group flex flex-col items-start text-left">
+          <span class="flex w-full items-center" aria-hidden="true">
+            <span
+              class="size-3.5 shrink-0 rounded-full border-2 border-line bg-surface transition-colors group-hover:border-accent/60 group-aria-selected:border-accent group-aria-selected:bg-accent"></span>
+          </span>
+          <span
+            class="mt-3 text-sm font-medium text-muted transition-colors group-hover:text-fg group-aria-selected:text-fg">Appointment
+            Planner</span>
+          <span class="mt-0.5 text-xs text-subtle">May 2024<span class="hidden sm:inline"> · React
+              Router</span></span>
+        </button>
+      </div>
+
+      <!-- Panel: mixedMessages -->
+      <div role="tabpanel" id="panel-mixed-messages" aria-labelledby="tab-mixed-messages" class="mt-8">
+        <div
+          class="overflow-hidden rounded-2xl border border-line bg-surface focus-within:border-accent/50">
+          <div class="flex items-center gap-3 border-b border-line px-4 py-2.5">
+            <span class="flex gap-1.5" aria-hidden="true">
+              <span class="size-2.5 rounded-full bg-line"></span>
+              <span class="size-2.5 rounded-full bg-line"></span>
+              <span class="size-2.5 rounded-full bg-line"></span>
+            </span>
+            <span class="min-w-0 flex-1 truncate rounded-md bg-bg px-3 py-1 font-mono text-xs text-subtle">~/mixedMessages</span>
+          </div>
+
+          <div data-terminal
+            class="flex h-80 flex-col bg-zinc-950 font-mono text-[0.8125rem] leading-relaxed text-zinc-200 sm:aspect-[16/10] sm:h-auto">
+            <div data-terminal-scroll class="flex-1 overflow-y-auto px-4 pt-4 pb-2">
+              <div data-terminal-lines role="log" aria-live="polite" aria-label="Terminal output">
+                <p class="text-zinc-500">The original main.js from February 2024, running unmodified in your browser.</p>
+                <p class="text-zinc-500">Press Enter to run it again, or type <span class="text-zinc-300">help</span>.</p>
+              </div>
+              <form data-terminal-form class="flex gap-2" autocomplete="off">
+                <label for="terminal-input" class="shrink-0 text-[#6dbdb2]">~/mixedMessages $</label>
+                <input id="terminal-input" data-terminal-input type="text" spellcheck="false" autocapitalize="off"
+                  enterkeyhint="go" aria-label="Terminal command" aria-describedby="terminal-hint"
+                  class="min-w-0 flex-1 bg-transparent text-zinc-100 caret-[#6dbdb2] outline-none focus-visible:outline-none" />
+              </form>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-white/10 px-4 py-2.5">
+              <button type="button" data-terminal-run
+                class="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 font-sans text-xs font-medium text-zinc-900 transition-opacity hover:opacity-85">
+                <svg class="size-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M7 4.5v15l12-7.5-12-7.5Z" />
+                </svg>
+                Run node main.js
+              </button>
+              <p id="terminal-hint" class="font-sans text-xs text-zinc-500">Try <code class="text-zinc-300">help</code>,
+                <code class="text-zinc-300">cat main.js</code>, or <code class="text-zinc-300">clear</code></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid gap-6 sm:grid-cols-2">
+          <div class="rounded-2xl border border-line bg-surface p-5">
+            <h2 class="text-lg font-semibold">mixedMessages</h2>
+            <p class="mt-1 text-xs text-subtle">February 2024 · My first project on the path</p>
+            <p class="mt-3 text-sm leading-relaxed text-muted">An “Auto MadLib” generator: a Node.js script that
+              stitches random words into a silly sentence every time it runs. The terminal above runs the original
+              <code class="text-fg">main.js</code>, unchanged.</p>
+            <p class="mt-3 text-xs text-subtle">JavaScript · Node.js · Command line</p>
+            <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+              <a href="https://github.com/joshayala/mixedMessages" target="_blank" rel="noopener"
+                aria-label="mixedMessages source code on GitHub"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Source
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10M7 17 17 7" />
+                </svg></a>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-line bg-surface p-5">
+            <h3 class="text-xs font-semibold tracking-[0.16em] text-subtle uppercase">What I learned</h3>
+            <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted marker:text-line">
+              <li>Working with arrays, objects, and loops</li>
+              <li>Running scripts with Node and using Git from the command line</li>
+            </ul>
+            <h3 class="mt-5 text-xs font-semibold tracking-[0.16em] text-subtle uppercase">What I'd do differently
+            </h3>
+            <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted marker:text-line">
+              <li>Declare the loop variable (it leaks an implicit global)</li>
+              <li>Return the message instead of printing it, so it can be tested</li>
+              <li>Keep spacing out of the word lists</li>
+            </ul>
+            <a href="https://github.com/joshayala/mixedMessages#what-id-do-differently-now" target="_blank"
+              rel="noopener" aria-label="mixedMessages full retrospective on GitHub"
+              class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline">Full
+              retrospective
+              <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10M7 17 17 7" />
+              </svg></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Jamming -->
+      <div role="tabpanel" id="panel-jamming" aria-labelledby="tab-jamming" class="mt-8" hidden>
+        <div class="overflow-hidden rounded-2xl border border-line bg-surface">
+          <div class="flex items-center gap-3 border-b border-line px-4 py-2.5">
+            <span class="flex gap-1.5" aria-hidden="true">
+              <span class="size-2.5 rounded-full bg-line"></span>
+              <span class="size-2.5 rounded-full bg-line"></span>
+              <span class="size-2.5 rounded-full bg-line"></span>
+            </span>
+            <span class="min-w-0 flex-1 truncate rounded-md bg-bg px-3 py-1 font-mono text-xs text-subtle">ayalajamming.netlify.app</span>
+            <a href="https://ayalajamming.netlify.app/" target="_blank" rel="noopener" aria-label="Open Jamming live app"
+              class="inline-flex size-7 items-center justify-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-fg">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10M7 17 17 7" />
+              </svg></a>
+          </div>
+          <video data-demo-video class="block aspect-[16/10] w-full bg-black object-cover"
+            poster="images/archive/jamming-demo-poster.webp" width="1152" height="720" muted loop playsinline
+            preload="none" controls
+            aria-label="Screen recording of Jamming: searching for U2, building a playlist, and saving it to Spotify">
+            <source src="images/archive/jamming-demo.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="mt-6 grid gap-6 sm:grid-cols-2">
+          <div class="rounded-2xl border border-line bg-surface p-5">
+            <h2 class="text-lg font-semibold">Jamming</h2>
+            <p class="mt-1 text-xs text-subtle">May 2024 · Updated December 2026</p>
+            <p class="mt-3 text-sm leading-relaxed text-muted">Search Spotify, build a playlist, and save it to your
+              account. In 2026 I updated its login and API calls after Spotify retired the methods it used; everything
+              else is as I first wrote it.</p>
+            <p class="mt-3 text-xs text-subtle">React · Spotify Web API · OAuth (PKCE)</p>
+            <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+              <a href="https://ayalajamming.netlify.app/" target="_blank" rel="noopener"
+                aria-label="Jamming live app"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Live app
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10M7 17 17 7" />
+                </svg></a>
+              <a href="https://github.com/joshayala/jamming" target="_blank" rel="noopener"
+                aria-label="Jamming source code on GitHub"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Source
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10M7 17 17 7" />
+                </svg></a>
+              <a href="https://github.com/joshayala/jamming/tree/v1-original" target="_blank" rel="noopener"
+                aria-label="Jamming original 2024 source code on GitHub"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Original
+                (v1)
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10M7 17 17 7" />
+                </svg></a>
+            </div>
+            <p class="mt-5 flex gap-2 rounded-xl bg-bg p-3 text-xs leading-relaxed text-subtle ring-1 ring-line">
+              <svg class="mt-px size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4M12 8h.01" />
+              </svg>
+              <span>Spotify only lets personal projects log in a few allowlisted accounts, so the demo above is a
+                recording. The live app still runs, but Spotify blocks other logins.</span>
+            </p>
+          </div>
+          <div class="rounded-2xl border border-line bg-surface p-5">
+            <h3 class="text-xs font-semibold tracking-[0.16em] text-subtle uppercase">What I learned</h3>
+            <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted marker:text-line">
+              <li>Authenticating with OAuth and calling a third-party API</li>
+              <li>Lifting state up and passing callbacks between components</li>
+            </ul>
+            <h3 class="mt-5 text-xs font-semibold tracking-[0.16em] text-subtle uppercase">What I'd do differently
+            </h3>
+            <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted marker:text-line">
+              <li>Check responses and show loading and error states</li>
+              <li>Encode user input before putting it in a URL</li>
+              <li>Don't ship placeholder tracks</li>
+            </ul>
+            <a href="https://github.com/joshayala/jamming#what-id-do-differently-now" target="_blank" rel="noopener"
+              aria-label="Jamming full retrospective on GitHub"
+              class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline">Full
+              retrospective
+              <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10M7 17 17 7" />
+              </svg></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel: Appointment Planner -->
+      <div role="tabpanel" id="panel-appointment-planner" aria-labelledby="tab-appointment-planner" class="mt-8"
+        hidden>
+        <div class="overflow-hidden rounded-2xl border border-line bg-surface">
+          <div class="flex items-center gap-3 border-b border-line px-4 py-2.5">
+            <span class="flex gap-1.5" aria-hidden="true">
+              <span class="size-2.5 rounded-full bg-line"></span>
+              <span class="size-2.5 rounded-full bg-line"></span>
+              <span class="size-2.5 rounded-full bg-line"></span>
+            </span>
+            <span class="min-w-0 flex-1 truncate rounded-md bg-bg px-3 py-1 font-mono text-xs text-subtle">appointmentplanner-ja.netlify.app</span>
+            <a href="https://appointmentplanner-ja.netlify.app/" target="_blank" rel="noopener"
+              aria-label="Open Appointment Planner live app"
+              class="inline-flex size-7 items-center justify-center rounded-full text-muted transition-colors hover:bg-fg/5 hover:text-fg">
+              <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10M7 17 17 7" />
+              </svg></a>
+          </div>
+          <!-- Live app on larger screens (loaded on first view); screenshot on phones. -->
+          <iframe data-live-frame data-src="https://appointmentplanner-ja.netlify.app/"
+            title="Appointment Planner, running live" loading="lazy"
+            class="hidden aspect-[16/10] w-full bg-white sm:block"></iframe>
+          <div class="relative sm:hidden">
+            <img src="images/project-appointment-planner.webp" alt="Appointment Planner contact form and contact list"
+              width="1200" height="750" loading="lazy" decoding="async" class="aspect-[16/10] w-full object-cover object-top" />
+            <a href="https://appointmentplanner-ja.netlify.app/" target="_blank" rel="noopener"
+              class="absolute inset-x-0 bottom-3 mx-auto flex w-fit items-center gap-1.5 rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg shadow-lg">Open
+              the live app
+              <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10M7 17 17 7" />
+              </svg></a>
+          </div>
+        </div>
+
+        <div class="mt-6 grid gap-6 sm:grid-cols-2">
+          <div class="rounded-2xl border border-line bg-surface p-5">
+            <h2 class="text-lg font-semibold">Appointment Planner</h2>
+            <p class="mt-1 text-xs text-subtle">May 2024</p>
+            <p class="mt-3 text-sm leading-relaxed text-muted">Add contacts, then schedule appointments with them. A
+              single-page app with client-side routing.<span class="hidden sm:inline"> The frame above is the live
+                app; try adding a contact.</span></p>
+            <p class="mt-3 text-xs text-subtle">React · React Router · SPA</p>
+            <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+              <a href="https://appointmentplanner-ja.netlify.app/" target="_blank" rel="noopener"
+                aria-label="Appointment Planner live app"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Live app
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10M7 17 17 7" />
+                </svg></a>
+              <a href="https://github.com/joshayala/appointment_planner" target="_blank" rel="noopener"
+                aria-label="Appointment Planner source code on GitHub"
+                class="inline-flex items-center gap-1 text-accent underline-offset-4 hover:underline">Source
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10M7 17 17 7" />
+                </svg></a>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-line bg-surface p-5">
+            <h3 class="text-xs font-semibold tracking-[0.16em] text-subtle uppercase">What I learned</h3>
+            <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted marker:text-line">
+              <li>Client-side routing with React Router</li>
+              <li>Controlled forms with built-in validation</li>
+            </ul>
+            <h3 class="mt-5 text-xs font-semibold tracking-[0.16em] text-subtle uppercase">What I'd do differently
+            </h3>
+            <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted marker:text-line">
+              <li>Save data to localStorage so it survives a refresh</li>
+              <li>Create the router once, outside the component</li>
+              <li>Derive the duplicate-name check instead of syncing it with an effect</li>
+            </ul>
+            <a href="https://github.com/joshayala/appointment_planner#what-id-do-differently-now" target="_blank"
+              rel="noopener" aria-label="Appointment Planner full retrospective on GitHub"
+              class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline">Full
+              retrospective
+              <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10M7 17 17 7" />
+              </svg></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pager -->
+      <nav aria-label="Archive pages" class="mt-8 flex items-center justify-between gap-4 border-t border-line pt-6">
+        <button type="button" data-archive-prev
+          class="group inline-flex flex-col items-start text-left disabled:invisible">
+          <span class="text-xs text-subtle">Previous</span>
+          <span data-archive-prev-label
+            class="mt-0.5 text-sm font-medium text-accent underline-offset-4 group-hover:underline">← </span>
+        </button>
+        <p data-archive-count class="text-xs text-subtle tabular-nums" aria-hidden="true">1 / 3</p>
+        <button type="button" data-archive-next
+          class="group inline-flex flex-col items-end text-right disabled:invisible">
+          <span class="text-xs text-subtle">Next</span>
+          <span data-archive-next-label
+            class="mt-0.5 text-sm font-medium text-accent underline-offset-4 group-hover:underline"> →</span>
+        </button>
+      </nav>
+
+      <a href="./#work"
+        class="mt-12 inline-flex items-center gap-1 text-sm font-medium text-muted transition-colors hover:text-fg">←
+        Back to selected work</a>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-line">
+    <div
+      class="mx-auto flex max-w-4xl flex-col gap-2 px-5 py-8 text-sm text-subtle sm:flex-row sm:justify-between sm:px-6">
+      <p>© <span data-year>2026</span> Joshua Ayala</p>
+      <p>Built with HTML &amp; Tailwind CSS. Hosted on Cloudflare Pages.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>

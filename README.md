@@ -47,6 +47,15 @@ The Activity section is rendered by `js/activity.js` from `data/activity.json`.
 
 Because the workflow commits to `main`, run `git pull` before starting a new branch.
 
+## Archive page
+`archive.html` showcases early Codecademy projects, kept as originally written, in a viewer with a timeline stepper, Previous/Next pager, and per-project links (e.g. `archive.html#jamming`). The logic lives in `js/archive.js`.
+
++ **mixedMessages** runs in a small in-browser terminal. `data/mixed-messages/main.js` is an unmodified copy of the original script (commit `166e766`, February 2024); the terminal executes it and routes its `console.log` output to the screen.
++ **Jamming** shows a screen recording (`images/archive/jamming-demo.mp4`, with a WebP poster), because Spotify only allows allowlisted accounts to log in to personal projects.
++ **Appointment Planner** embeds the live Netlify app in an iframe on larger screens and shows a screenshot with a link on phones.
+
+To add a project, add a tab button and a matching `tabpanel` in `archive.html`; the pager, keyboard navigation, and URL hash pick it up automatically.
+
 ## Deployment
 The site is deployed by Cloudflare Pages from the `main` branch. Pull request branches get preview deployments.
 
