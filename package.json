@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "tailwindcss -i ./src/styles.css -o ./assets/site.css --watch",
-    "build": "rm -rf dist && mkdir -p dist/assets && cp -R index.html about.html archive.html 404.html robots.txt sitemap.xml images js data dist/ && tailwindcss -i ./src/styles.css -o ./dist/assets/site.css --minify",
+    "build": "rm -rf dist && mkdir -p dist/assets && cp -R index.html about.html archive.html 404.html robots.txt sitemap.xml favicon.ico images js data dist/ && tailwindcss -i ./src/styles.css -o ./dist/assets/site.css --minify",
     "preview": "npm run build && python3 scripts/preview-server.py",
     "activity": "node scripts/fetch-activity.mjs"
   },
