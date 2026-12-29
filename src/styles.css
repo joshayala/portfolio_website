@@ -2,6 +2,7 @@
 @source "../index.html";
 @source "../archive.html";
 @source "../about.html";
+@source "../404.html";
 @source "../js";
 
 @custom-variant dark (&:where(.dark, .dark *));

@@ -4,22 +4,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>About • Joshua Ayala</title>
+  <title>About Joshua Ayala | Atlanta Developer</title>
   <meta name="description"
     content="About Joshua Ayala, a full-stack and WordPress developer in Atlanta whose background in music and photography shapes how he builds for the web." />
   <link rel="canonical" href="https://joshuaayala.com/about" />
   <meta name="theme-color" content="#fafaf9" />
 
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Joshua Ayala" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://joshuaayala.com/about" />
-  <meta property="og:title" content="About • Joshua Ayala" />
+  <meta property="og:title" content="About Joshua Ayala | Atlanta Developer" />
   <meta property="og:description"
     content="Full-stack and WordPress developer in Atlanta. My background in music and photography shapes how I build for the web." />
-  <meta property="og:image" content="https://joshuaayala.com/images/og-image.jpg" />
+  <meta property="og:image" content="https://joshuaayala.com/images/og-image-wide.jpg" />
   <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Portrait of Joshua Ayala" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://joshuaayala.com/images/og-image-wide.jpg" />
+  <meta name="twitter:image:alt" content="Portrait of Joshua Ayala" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "@id": "https://joshuaayala.com/about#profilepage",
+      "url": "https://joshuaayala.com/about",
+      "name": "About Joshua Ayala",
+      "isPartOf": { "@id": "https://joshuaayala.com/#website" },
+      "mainEntity": { "@id": "https://joshuaayala.com/#person" },
+      "about": { "@id": "https://joshuaayala.com/#person" },
+      "inLanguage": "en-US"
+    }
+  </script>
 
   <link rel="icon" href="./images/apple-touch-icon-new.png" />
   <link rel="apple-touch-icon" href="./images/apple-touch-icon-new.png" />
@@ -50,12 +67,12 @@
       <div class="flex items-center gap-1 sm:gap-6">
         <nav aria-label="Primary" class="hidden sm:block">
           <ul class="flex items-center gap-6 text-sm">
-            <li><a href="about.html" aria-current="page" class="font-medium text-fg">About</a></li>
+            <li><a href="/about" aria-current="page" class="font-medium text-fg">About</a></li>
             <li><a href="./#work" class="text-muted transition-colors hover:text-fg">Work</a></li>
             <li><a href="./#activity" class="text-muted transition-colors hover:text-fg">Activity</a></li>
             <li><a href="./#tech" class="text-muted transition-colors hover:text-fg">Tech</a></li>
             <li><a href="./#contact" class="text-muted transition-colors hover:text-fg">Contact</a></li>
-            <li><a href="archive.html" class="text-muted transition-colors hover:text-fg">Archive</a></li>
+            <li><a href="/archive" class="text-muted transition-colors hover:text-fg">Archive</a></li>
           </ul>
         </nav>
 
@@ -93,13 +110,13 @@
     <nav id="mobile-menu" aria-label="Mobile" hidden
       class="border-t border-line sm:hidden motion-safe:transition-[opacity,translate] motion-safe:duration-200 starting:-translate-y-1 starting:opacity-0">
       <ul class="mx-auto max-w-4xl px-3 py-2">
-        <li><a href="about.html" aria-current="page"
+        <li><a href="/about" aria-current="page"
             class="block rounded-lg bg-fg/5 px-3 py-3 text-base font-medium text-fg">About</a></li>
         <li><a href="./#work" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Work</a></li>
         <li><a href="./#activity" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Activity</a></li>
         <li><a href="./#tech" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Tech</a></li>
         <li><a href="./#contact" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Contact</a></li>
-        <li><a href="archive.html" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Archive</a></li>
+        <li><a href="/archive" class="block rounded-lg px-3 py-3 text-base text-fg hover:bg-fg/5">Archive</a></li>
       </ul>
     </nav>
   </header>

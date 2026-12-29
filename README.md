@@ -35,7 +35,7 @@ npm run preview   # production build served at http://localhost:8080
 npm run build     # outputs the deployable site to dist/
 ```
 
-Tailwind classes are only picked up from files listed with `@source` in `src/styles.css`. Add any new HTML or JS files there.
+Tailwind classes are only picked up from files listed with `@source` in `src/styles.css`. Add any new HTML or JS files there, include static pages and crawler files in the `package.json` build copy list, and keep `sitemap.xml` in sync with the canonical page URLs.
 
 For temporary project badges in `index.html`, add `hidden` and set `data-badge-expires="YYYY-MM-DD"` to one calendar month after the badge is added. The homepage only shows the badge before midnight UTC at the start of that date.
 
