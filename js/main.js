@@ -80,6 +80,16 @@ if (greeting) {
   greeting.textContent = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
 }
 
+const badgeCheckTime = Date.now();
+document.querySelectorAll('[data-badge-expires]').forEach((badge) => {
+  const expiresAt = Date.parse(`${badge.dataset.badgeExpires}T00:00:00Z`);
+  if (!Number.isFinite(expiresAt)) {
+    console.warn('Invalid project badge expiration date:', badge.dataset.badgeExpires);
+    return;
+  }
+  badge.hidden = badgeCheckTime >= expiresAt;
+});
+
 // Footer year
 document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = String(new Date().getFullYear());
