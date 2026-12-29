@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T14:58:16.670Z",
+  "generatedAt": "2026-12-29T22:16:43.614Z",
   "login": "joshayala",
   "calendar": {
     "start": "2025-12-28",
@@ -369,13 +369,13 @@
       0,
       26,
       3,
-      1,
-      0
+      2,
+      19
     ]
   },
   "stats": {
-    "total": 697,
-    "activeDays": 122,
+    "total": 717,
+    "activeDays": 123,
     "longestStreak": 5,
     "busiestMonth": {
       "month": "2026-06",
@@ -383,6 +383,14 @@
     }
   },
   "recentRepos": [
+    {
+      "name": "bittrim",
+      "url": "https://github.com/joshayala/bittrim",
+      "description": "A web-optimized video compressor CLI toolkit that squeezes any video down to a target size (1 MB by default) while keeping the best possible quality, using two-pass H.264 encoding.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "pushedAt": "2026-12-29T17:14:10Z"
+    },
     {
       "name": "jamming",
       "url": "https://github.com/joshayala/jamming",
@@ -398,14 +406,6 @@
       "language": "JavaScript",
       "languageColor": "#f1e05a",
       "pushedAt": "2026-12-26T22:38:14Z"
-    },
-    {
-      "name": "mixedMessages",
-      "url": "https://github.com/joshayala/mixedMessages",
-      "description": null,
-      "language": "JavaScript",
-      "languageColor": "#f1e05a",
-      "pushedAt": "2026-12-26T22:21:41Z"
     }
   ]
 }
