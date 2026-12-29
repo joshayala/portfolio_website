@@ -47,6 +47,9 @@ The Activity section is rendered by `js/activity.js` from `data/activity.json`.
 
 Because the workflow commits to `main`, run `git pull` before starting a new branch.
 
+## About page
+`about.html` is a standalone introduction (background, how I approach building, and a link back to selected work). The homepage intro stays short and links to it from the About nav item.
+
 ## Archive page
 `archive.html` showcases early Codecademy projects, kept as originally written, in a viewer with a timeline stepper, Previous/Next pager, and per-project links (e.g. `archive.html#jamming`). The logic lives in `js/archive.js`.
 
